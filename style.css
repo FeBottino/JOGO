@@ -1,0 +1,197 @@
+/* Importa uma fonte estilo pixel art do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* Seletor universal: aplica o estilo a TODOS os elementos da página */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    /* Define a fonte padrão como a fonte pixelada */
+    font-family: 'Press Start 2P', cursive;
+}
+
+/* Seleciona o corpo da página */
+body {
+    /* Define a nova imagem de fundo pixelada */
+    background-image: url("img/fundo-arcade.png");
+    /* Faz a imagem cobrir a tela sem distorcer */
+    background-size: cover;
+    /* Centraliza a imagem */
+    background-position: center;
+    /* Impede que a imagem se repita */
+    background-repeat: no-repeat;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Cor do texto principal (um amarelo neon para destacar) */
+    color: #FFFF00;
+}
+
+/* O pseudoelemento body::before não é mais necessário, pois usamos o background no próprio body */
+
+/* Estiliza o elemento principal (caixa central) do jogo */
+/* Estiliza o elemento principal (caixa central) do jogo */
+.container {
+    width: 80%;
+    height: 80%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    
+    /* --- O SEGREDO DO VISUAL LIMPO --- */
+    /* Fundo preto com 80% de opacidade (deixa o texto legível, mas mostra o espaço no fundo) */
+    background-color: rgba(0, 0, 0, 0.8);
+    
+    /* Borda sólida neon rosa */
+    border: 4px solid #FF00FF;
+    /* Arredonda as pontas um pouquinho para ficar elegante */
+    border-radius: 20px;
+    
+    /* Cria o efeito de brilho (glow) neon saindo da borda */
+    box-shadow: 0 0 20px #FF00FF, inset 0 0 10px #FF00FF;
+    
+    position: relative;
+}
+
+/* Estiliza o agrupamento interno geral do conteúdo */
+.container__conteudo {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    /* Adiciona um pequeno espaçamento inferior para não colar na borda */
+    padding-bottom: 2rem;
+}
+
+/* Área que envolve apenas os textos e o campo de input (lado esquerdo) */
+.container__informacoes {
+    flex: 1;
+    padding: 3rem;
+}
+
+/* Estiliza os botões do jogo */
+.container__botao {
+    /* Cor de fundo do botão (rosa neon) */
+    background-color: #FF00FF;
+    /* Cor do texto do botão (preto para contraste) */
+    color: #000000;
+    padding: 16px 24px;
+    width: 100%;
+    /* Tamanho da fonte ajustado para a fonte pixelada */
+    font-size: 16px; 
+    border: none;
+    margin-top: 2rem;
+    cursor: pointer;
+    /* Adiciona uma borda estilo "botão de arcade" */
+    border-bottom: 4px solid #990099;
+}
+
+/* Efeito visual quando passa o mouse sobre o botão */
+.container__botao:hover {
+    /* Muda a cor para um azul neon */
+    background-color: #00FFFF;
+    border-bottom-color: #009999;
+}
+
+/* Área que agrupa os textos descritivos e o título */
+.container__texto {
+    margin: 16px 0 16px 0;
+}
+
+/* Estiliza o campo onde o usuário vai digitar os números */
+.container__input {
+    width: 100%;
+    height: 72px;
+    /* Fundo preto */
+    background-color: #000000;
+    /* Texto verde neon, clássico de terminais antigos */
+    color: #00FF00;
+    /* Borda verde neon */
+    border: 2px solid #00FF00;
+    outline: none;
+    padding: 2rem;
+    font-size: 24px;
+    /* Remove as setinhas do campo de número em alguns navegadores */
+    -moz-appearance: textfield;
+}
+/* Remove as setinhas do campo de número no Chrome, Safari, Edge, Opera */
+.container__input::-webkit-outer-spin-button,
+.container__input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Div que alinha os dois botões */
+.container__botoes {
+    display: flex;
+    gap: 2em;
+}
+
+/* Estiliza o título principal do jogo */
+h1 {
+    /* Tamanho da fonte ajustado */
+    font-size: 48px;
+    padding-bottom: 3rem;
+    /* Efeito de sombra de texto para um brilho neon */
+    text-shadow: 2px 2px #FF00FF, -2px -2px #00FFFF;
+}
+
+/* Estilo específico para as mensagens de instrução e dicas do jogo */
+.texto__paragrafo {
+    /* Tamanho da fonte ajustado */
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+/* Estiliza especificamente botões que estiverem com o estado 'disabled' */
+button:disabled {
+    background-color: #555555;
+    color: #aaaaaa;
+    border-bottom-color: #333333;
+    cursor: not-allowed;
+}
+button:disabled:hover {
+    background-color: #555555;
+    border-bottom-color: #333333;
+}
+
+/* Estiliza e controla o tamanho da imagem do personagem */
+.container__imagem-pessoa {
+    width: 40%;
+    max-height: 80%;
+    object-fit: contain;
+    margin-right: 2rem;
+    /* Adiciona um brilho sutil ao redor do personagem */
+    filter: drop-shadow(0 0 10px #00FFFF);
+}
+
+/* Regras CSS para telas menores (ex: tablets e celulares) */
+@media screen and (max-width: 1250px) {
+    h1 {
+        font-size: 32px;
+    }
+    .container__botao {
+        font-size: 12px;
+    }
+    .texto__paragrafo {
+        font-size: 14px;
+    }
+    .container__imagem-pessoa {
+        display: none;
+    }
+    .container__conteudo {
+        display: block;
+        position: inherit;
+        padding-bottom: 0;
+    }
+    .container__informacoes {
+        padding: 2rem;
+    }
+    .container {
+        /* Ajusta a borda para telas menores */
+        border-width: 20px;
+        border-image-slice: 20 fill;
+    }
+}
